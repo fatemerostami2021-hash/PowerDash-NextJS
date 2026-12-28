@@ -22,3 +22,22 @@ img.top-avatar,.profile img{width:40px;height:40px;object-fit:contain;background
 .compare i{background:#55555f}.compare i.on{background:#e50914}
 @media(max-width:900px){.page-heading{flex-wrap:wrap}}
 @media(max-width:680px){.topbar{gap:8px}.topbar>span{display:none}.top-actions{margin-inline-start:auto;font-size:0}.top-actions .dot{display:none}.page-heading{flex-direction:column;align-items:stretch}.orb{width:240px}}
+
+.content{padding-top:18px}
+.page-heading{display:grid;grid-template-columns:1fr auto;grid-template-areas:"title viz" "actions viz";align-items:start;gap:12px 24px;margin-bottom:16px}
+.page-heading>div:first-child{grid-area:title}.heading-actions{grid-area:actions}
+.viz{grid-area:viz;display:flex;align-items:center;gap:18px}
+.orb{width:170px;margin:0}
+.donut{margin:0;display:flex;align-items:center;gap:12px}
+.donut svg{width:170px;height:170px;flex:none}
+.donut .seg{fill:none;stroke-width:20;transition:stroke-dasharray .8s,stroke-dashoffset .8s}
+.donut .sweep{fill:none;stroke:#ffffff55;stroke-width:2;stroke-dasharray:60 405;transform-origin:center;animation:spin 2.4s linear infinite}
+.donut .rays{transform-origin:100px 100px;animation:spin 18s linear infinite}
+.donut text{fill:#fff;font-size:28px;font-weight:900;text-anchor:middle;direction:rtl}
+.donut text.sub{font-size:11px;fill:#a9a9b3}
+.donut figcaption{display:grid;gap:6px;font-size:12px;white-space:nowrap}
+.donut figcaption i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.donut .rays,.donut .sweep{animation:none}}
+@media(max-width:1200px){.donut figcaption{display:none}}
+@media(max-width:680px){.page-heading{display:flex;flex-direction:column}.viz{justify-content:center;gap:8px}.orb,.donut svg{width:140px;height:140px}}

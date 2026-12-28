@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Lang, tr, tx } from "./i18n";
 import gsap from "gsap";
 import Orb from "./Orb";
+import Donut from "./Donut";
 
 type Section = "dashboard" | "sales" | "customers" | "products" | "channels" | "learning";
 
@@ -85,7 +86,7 @@ function Home_({ toggle, lang }: { toggle: () => void; lang: string }) {
     <section className="main">
       <header className="topbar"><button className="mobile-toggle" onClick={() => setMobile(!mobile)}>☰</button><span>PowerDash ← <b>{title}</b></span><div className="top-actions"><button className="lang" onClick={toggle}>{lang === "fa" ? <><svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#c8102e" strokeWidth="4" d="M15 0v20M0 10h30"/></svg>English</> : <><svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#239f40" d="M0 0h30v7H0z"/><path fill="#da0000" d="M0 13h30v7H0z"/><circle cx="15" cy="10" r="2" fill="#da0000"/></svg>فارسی</>}</button><span className="dot" />داده ساختگی برای تمرین <img className="top-avatar" src="/logo.png" alt="" /></div></header>
       <div className="content">
-        <div className="page-heading"><div><span className="eyebrow">مرکز فرمان · نمونه‌کار</span><h1>{active === "learning" ? "مسیر یادگیری Power BI" : title}</h1><p>{active === "learning" ? "از مسئله کسب‌وکار تا مدل داده، DAX، طراحی گزارش و ارائه حرفه‌ای." : "یک نگاه تصمیم‌ساز به عملکرد کسب‌وکار؛ با همان داده‌های نمونه دمو، اما با زبان Power BI."}</p></div><Orb /><div className="heading-actions"><button className="secondary" onClick={() => setActive("learning")}>راهنمای این صفحه</button><button className="primary">خروجی ارائه ↧</button></div></div>
+        <div className="page-heading"><div><span className="eyebrow">مرکز فرمان · نمونه‌کار</span><h1>{active === "learning" ? "مسیر یادگیری Power BI" : title}</h1><p>{active === "learning" ? "از مسئله کسب‌وکار تا مدل داده، DAX، طراحی گزارش و ارائه حرفه‌ای." : "یک نگاه تصمیم‌ساز به عملکرد کسب‌وکار؛ با همان داده‌های نمونه دمو، اما با زبان Power BI."}</p></div><div className="viz"><Donut tick={tick} /><Orb /></div><div className="heading-actions"><button className="secondary" onClick={() => setActive("learning")}>راهنمای این صفحه</button><button className="primary">خروجی ارائه ↧</button></div></div>
         {active === "learning" ? <Learning /> : <>
           <div className="toolbar"><span><span className="dot" /> داده زنده (شبیه‌سازی)</span><div><button onClick={() => setRange((range + 1) % 3)}>{["بازه: این ماه⌄", "بازه: این هفته⌄", "بازه: امروز⌄"][range]}</button><button onClick={() => setChannel((channel + 1) % 4)}>{["کانال: همه⌄", "کانال: حضوری⌄", "کانال: آنلاین⌄", "کانال: تحویل⌄"][channel]}</button></div></div>
           <div className="kpis"><Kpi label="فروش کل" value={n(128450) + " QAR"} note="۱۲٫۸٪ رشد ماهانه" /><Kpi label="سفارش‌ها" value={n(1284)} note="۸۷ سفارش امروز" tone="lime" /><Kpi label="بازدیدکنندگان" value={n(24680)} note="۹٫۴٪ رشد هفتگی" tone="sand" /><Kpi label="نرخ تبدیل" value="۵٫۲٪" note="Orders / Sessions" tone="mint" /><Kpi label="مشتریان فعال" value={n(3842)} note="۲۴۶ مشتری جدید" tone="lavender" /><Kpi label="میانگین سفارش" value="۱۰۰٫۰۴ QAR" note="AOV فروشگاه" tone="peach" /></div>
