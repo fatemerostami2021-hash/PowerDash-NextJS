@@ -89,5 +89,11 @@
  "شاخص عملکرد": "Performance indicator",
  "فیلتر تعاملی": "Interactive filter",
  "ساخت Measure": "Building measures",
- "خلاصه به جزئیات": "Summary to detail"
+ "خلاصه به جزئیات": "Summary to detail",
+ "بازه: این هفته⌄": "Range: this week⌄",
+ "بازه: امروز⌄": "Range: today⌄",
+ "کانال: حضوری⌄": "Channel: dine-in⌄",
+ "کانال: آنلاین⌄": "Channel: online⌄",
+ "کانال: تحویل⌄": "Channel: delivery⌄",
+ "داده زنده (شبیه‌سازی)": "Live data (simulated)"
 }
